@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+apps/web/playwright-report/
+apps/web/test-results/
+supabase/.branches/
+supabase/.temp/
+supabase/tests/.report.json
+.tsbuild/
+.DS_Store
