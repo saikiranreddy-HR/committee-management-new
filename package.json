@@ -1,0 +1,38 @@
+{
+  "name": "committee-app",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "lint": "eslint . && prettier --check .",
+    "lint:fix": "eslint . --fix && prettier --write .",
+    "lint:sql": "sqlfluff lint supabase/migrations",
+    "typecheck": "tsc --noEmit -p packages/contracts/tsconfig.json && tsc --noEmit -p packages/design-system/tsconfig.json && tsc --noEmit -p packages/test-fixtures/tsconfig.json && tsc --noEmit -p scripts/tsconfig.json && tsc --noEmit -p apps/web/tsconfig.json",
+    "guard": "tsx scripts/guard.ts",
+    "test:unit": "vitest run --project unit",
+    "test:components": "vitest run --project components",
+    "test:e2e": "pnpm --filter web exec playwright test",
+    "build": "pnpm --filter web build",
+    "verify": "pnpm lint && pnpm typecheck && pnpm guard && pnpm test:unit && pnpm test:components && pnpm build",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:types": "supabase gen types typescript --local > packages/contracts/src/database.types.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.9.0",
+    "@typescript-eslint/eslint-plugin": "8.13.0",
+    "@typescript-eslint/parser": "8.13.0",
+    "eslint": "9.14.0",
+    "fast-glob": "3.3.2",
+    "prettier": "3.3.3",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3",
+    "vitest": "2.1.4"
+  }
+}
